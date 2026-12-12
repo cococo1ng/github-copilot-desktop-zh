@@ -10,6 +10,11 @@ if exist "%ROOT%kill-old-injector.ps1" (
   powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%kill-old-injector.ps1" >nul 2>&1
 )
 start "" /b "%ROOT%..\github.exe"
+rem Rename the native window title (taskbar tooltip / Alt+Tab). The taskbar right-click
+rem menu header is read from the exe's FileDescription, so it stays English by design.
+if exist "%ROOT%zh-window-title.ps1" (
+  start "" /b powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%ROOT%zh-window-title.ps1" >nul 2>&1
+)
 if exist "%ProgramFiles%\nodejs\node.exe" (
   set "NODE_CMD=%ProgramFiles%\nodejs\node.exe"
 ) else (

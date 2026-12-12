@@ -64,6 +64,9 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -TargetPath "D:\Apps\GitHub
 - 文件路径、用户名、仓库名、版本号
 - 快捷键键名（`Ctrl` / `Shift` / `F3`）
 - 主题名（Fox、Monochrome…）与「自定义」里第三方集成市场的服务名、官方英文简介
+- **任务栏右键菜单头部那一行「GitHub Copilot」**：Windows 外壳从 `github.exe` 的版本信息
+  `FileDescription` 读应用名，页面注入碰不到它；下面两项「固定到任务栏 / 关闭窗口」本来就是中文。
+  窗口标题（任务栏悬停、Alt+Tab）已由 `zh-window-title.ps1` 改成「GitHub Copilot 中文版」。
 
 ## 原理
 
