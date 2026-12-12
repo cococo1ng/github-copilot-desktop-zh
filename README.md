@@ -46,6 +46,8 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -TargetPath "D:\Apps\GitHub
 
 ## 汉化了什么
 
+![界面效果](screenshots/customize.png)
+
 - 左侧栏、顶部工具条、底部状态
 - 设置全部 9 个分区：常规 / 账户 / 会话 / 主题 / 无障碍 / 语音听写 / 计算机操作 / 模型提供方 / 实验性功能 / 环境
 - 命令面板（Ctrl+K）、更多菜单、确认框与各类提示
