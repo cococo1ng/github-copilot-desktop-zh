@@ -12,7 +12,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1" %*
 set RC=%errorlevel%
 echo.
 if "%RC%"=="0" (
-  echo Done. Use the desktop shortcut "GitHub Copilot 中文版" from now on.
+  echo Done. From now on use the desktop shortcut to launch the Chinese build.
 ) else (
   echo Installer exited with code %RC%. Read the message above.
 )

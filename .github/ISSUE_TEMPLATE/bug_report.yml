@@ -1,0 +1,80 @@
+name: 问题反馈
+description: 中文没生效、文字错乱、程序起不来，都填这里
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。为了少来回几轮，请把下面几项填全 —— 大部分问题看一眼日志就能定位。
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Copilot 桌面版版本
+      description: 设置 → 常规，第一张卡片上写着（例如 v1.7.0）
+      placeholder: v1.7.0
+    validations:
+      required: true
+
+  - type: input
+    id: patch_version
+    attributes:
+      label: 补丁版本
+      description: Release 页的 tag，或补丁目录里的 patch-info.txt
+      placeholder: v1.1
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: Node.js 版本
+      description: 终端里跑 `node -v`；没装也写一下
+      placeholder: v22.14.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: 现象
+      options:
+        - 界面全是英文（完全没生效）
+        - 大部分中文，个别位置还是英文
+        - 文字错乱 / 排版被撑坏
+        - 启动器点了没反应
+        - 注入器报错或反复掉线
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从哪一步开始不对的
+      placeholder: |
+        1. 双击桌面「GitHub Copilot 中文版」
+        2. 打开 设置 → 实验性功能
+        3. 看到 xxx 还是英文
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 注入器日志
+      description: |
+        位置：`<安装目录>\GitHub Copilot 中文运行版\cache\injector.log`，贴最后 30 行。
+        注意：日志里有你的本机路径，贴之前可以自行打码。
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 截图
+      description: 直接拖进来。**贴之前把用户名、头像、本机路径挡掉**。
+    validations:
+      required: false

@@ -1,5 +1,9 @@
 # GitHub Copilot 桌面版 · 简体中文补丁
 
+**简体中文** · [English](README.en.md)
+
+[![validate](https://github.com/cococo1ng/github-copilot-desktop-zh/actions/workflows/validate.yml/badge.svg)](https://github.com/cococo1ng/github-copilot-desktop-zh/actions/workflows/validate.yml)
+
 给 **GitHub Copilot 桌面版（Windows）** 用的界面汉化补丁。**不改 `github.exe` 一个字节**，
 运行时把中文贴到 WebView2 页面上，卸载即恢复纯官方英文版。
 

@@ -1,0 +1,47 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dictionary-and-scripts:
+    name: 词典与脚本自检
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 校验 dictionary.json / 编码 / 路径泄露
+        run: python scripts/validate.py
+
+      - name: 校验 PowerShell 语法
+        shell: pwsh
+        run: |
+          $failed = 0
+          Get-ChildItem -Path . -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            $tokens = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors -and $errors.Count -gt 0) {
+              Write-Host ("::error file={0}::{1}" -f $_.Name, $errors[0].Message)
+              $failed = 1
+            } else {
+              Write-Host ("{0} 语法 OK" -f $_.Name)
+            }
+          }
+          if ($failed -ne 0) { exit 1 }
+
+      - name: 检查词典与注入器是否在同一提交里被改
+        run: |
+          if git show --name-only --pretty=format: HEAD | grep -qx "inject.js" ; then
+            echo "::notice::inject.js 有改动，记得确认与 dictionary.json 的结构兼容"
+          fi

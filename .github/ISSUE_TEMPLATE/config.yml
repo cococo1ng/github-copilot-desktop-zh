@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装 / 使用问题先看 README
+    url: https://github.com/cococo1ng/github-copilot-desktop-zh#排错
+    about: 点官方图标还是英文、启动器没反应、ECONNREFUSED 9222 这些都在 README 的排错表里

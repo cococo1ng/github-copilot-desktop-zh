@@ -1,0 +1,62 @@
+name: 补词条 / 提译法
+description: 某处还是英文，或者你觉得这句译得别扭 —— 贴原文和目标译文就行
+labels: ["dictionary"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        改词很简单：编辑补丁目录里的 `dictionary.json`，保存后 3 秒自动生效，不用重启。
+        想让它进正式版，把词条填在这里，合进仓库后会随下一个 tag 发布。
+
+  - type: input
+    id: source_text
+    attributes:
+      label: 界面上的英文原文
+      description: 原样照抄，包括标点和大小写（整串匹配靠这个）
+      placeholder: Agent assessment
+    validations:
+      required: true
+
+  - type: input
+    id: translation
+    attributes:
+      label: 建议译文
+      placeholder: 智能体评估
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 它出现在哪种位置
+      options:
+        - 普通文字（texts）
+        - 鼠标悬停提示 / 输入框占位符（attrs）
+        - 带变量的句子，例如“Open {名称}”（textPatterns）
+        - 整个元素整块替换（wholeElements）
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: 在哪个界面看到的
+      placeholder: 设置 → 会话 → 智能体评估
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Copilot 版本
+      placeholder: v1.7.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: note
+    attributes:
+      label: 补充说明
+      description: 上下文、为什么这样译更好、有没有同类词要一起改
+    validations:
+      required: false
